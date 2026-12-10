@@ -17,7 +17,7 @@ function Header() {
   }, [])
   return (
     <header className="hdr"><div className="wrap in">
-      <a className="logo" href="#home">diane</a>
+      <a className="logo" href="#home" aria-label="Diane, back to home"><img src={D.logo} alt="" /></a>
       <button className="mbtn" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(o => !o)}>{open ? 'Close' : 'Menu'}</button>
       <nav id="nav" className={open ? 'open' : ''} aria-label="Primary">
         {D.nav.map(([id, l]) => <a key={id} href={'#' + id} aria-current={active === id ? 'true' : undefined} className={active === id ? 'on' : ''} onClick={() => setOpen(false)}>{l}</a>)}
@@ -112,7 +112,7 @@ function ContactForm() {
       catch { setSendErr('Sorry, your message could not be sent. Please try again, or email me directly.'); setBusy(false); return }
       setBusy(false)
     }
-    window.alert('Thanks for reaching out!')
+    window.alert('Thanks for reaching out! I’ve received your message and will get back to you soon.')
     reset()
     setSent(true)
   }
