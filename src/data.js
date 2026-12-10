@@ -9,7 +9,7 @@ export const education=[
 export const orgs=[
  {logo:'assets/logos/mcc-logo.jpg',name:'Microsoft Campus Club – PUP',roles:['Marketing Committee','Video Editor']},
  {logo:'assets/logos/bon-logo.png',dark:true,name:'AWS User Group Philippines - Build Over Nights',roles:['Secretariat Committee','Secretary']}]
-export const skills=[['Programming & Web Development',['HTML','CSS','JavaScript','C','Java','MySQL']],['Creative & Multimedia',['CapCut','Adobe Premiere Pro','Adobe Photoshop (basic)','Canva','Figma']],['Productivity Tools',['Microsoft Word','Microsoft Excel','Microsoft PowerPoint']]]
+export const skills=[['Programming & Web Development',['HTML','CSS','JavaScript','C','Java','MySQL']],['Creative & Multimedia',['CapCut','Adobe Premiere Pro','Adobe Photoshop (basic)','Canva','Figma']],['Productivity Tools',['Microsoft Word','Microsoft Excel','Microsoft PowerPoint']],['Soft Skills',['Communication Skills','Teamwork','Time Management','Adaptability','Creativity']]]
 export const certs=[
  {title:'Workato Foundations Level 1',issuer:'Workato Academy',date:'Awarded October 8, 2026',file:'certs/BUNA_Certification-1.pdf'},
  {title:'Workato Foundations Level 2',issuer:'Workato Academy',date:'Awarded October 8, 2026',file:'certs/BUNA_Certification-3.pdf'},
@@ -32,7 +32,6 @@ export const contact={email:'bunadiane@gmail.com',phone:'+63 9089513663',links:[
  ['LinkedIn','linkedin.com/in/diane-edge-buna-4551b7434','https://www.linkedin.com/in/diane-edge-buna-4551b7434'],
  ['GitHub','github.com/yan4rl','https://github.com/yan4rl'],['Facebook','facebook.com/buna.diane','https://www.facebook.com/buna.diane']]}
 
-// true = show captions under the project images
-export const showCaptions=false
-// paste your Apps Script URL here (empty = demo mode, nothing gets sent)
+export const showCaptions=true
+// nothing gets sent rn
 export const sheetsUrl=''
