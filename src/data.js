@@ -1,5 +1,6 @@
 export const nav=[['home','Home'],['about','About'],['skills','Skills'],['projects','Projects'],['contact','Contact']]
 export const portrait='assets/diane-portrait.jpg'
+export const logo='assets/cat-logo.png'
 export const about={
  background:'I’m a junior IT student who likes learning by doing, whether that’s building a web app or prototyping an app in Figma. Away from the screen, I’m usually baking or playing with cats, and when I’m back on it, there’s a good chance it’s Resident Evil.',
  goals:'My goal is to continuously improve my technical skills, gain practical experience, and develop useful technology projects.'}
