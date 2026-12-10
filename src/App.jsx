@@ -112,7 +112,7 @@ function ContactForm() {
       catch { setSendErr('Sorry, your message could not be sent. Please try again, or email me directly.'); setBusy(false); return }
       setBusy(false)
     }
-    window.alert('Thanks for reaching out! I’ve received your message and will get back to you soon.')
+    window.alert('Thanks for reaching out!')
     reset()
     setSent(true)
   }
@@ -179,7 +179,6 @@ export default function App() {
           </div>
           <div className="sub">
             <h3 className="subt">Hobbies and Interests</h3>
-            <p className="muted">Things that make my brain sparkle.</p>
             <div className="igrid">{D.interests.map(([n, t], i) => (
               <article className="ic" key={n}><span className="num">{String(i + 1).padStart(2, '0')}</span><h4>{n}</h4><Chips sm list={t} /></article>))}</div>
           </div>
