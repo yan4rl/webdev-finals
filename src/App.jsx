@@ -112,7 +112,7 @@ function ContactForm() {
       catch { setSendErr('Sorry, your message could not be sent. Please try again, or email me directly.'); setBusy(false); return }
       setBusy(false)
     }
-    window.alert('Thank you for contacting me!')
+    window.alert('Thanks for reaching out! I’ve received your message and will get back to you soon.')
     reset()
     setSent(true)
   }
@@ -132,7 +132,7 @@ function ContactForm() {
       {field('message', 'Message', <textarea rows="5" {...a('message', 2000)} />, <p className={'count' + (vals.message.length > 1900 ? ' warn' : '')} aria-hidden="true">{vals.message.length} / 2000</p>)}
       <div className="trap" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabIndex={-1} autoComplete="off" value={trap} onChange={e => setTrap(e.target.value)} /></label></div>
       {sendErr && <p className="err" role="alert">{sendErr}</p>}
-      {sent && <p className="sent" role="status">{D.sheetsUrl ? 'Your message was sent. Thank you for reaching out!' : 'Demo mode: the form worked, but your message was not sent anywhere.'}</p>}
+      {sent && <p className="sent" role="status">{D.sheetsUrl ? 'Your message was sent. Thank you for reaching out!' : 'The form worked, but your message was not sent anywhere.'}</p>}
       <div className="btns"><button className="btn" type="submit" disabled={busy}>{busy ? 'Sending…' : 'Submit'}</button></div>
       {D.sheetsUrl && <p className="hint">Your message is saved to my Google Sheet. You can also email me using the details beside this form.</p>}
     </form>
@@ -185,7 +185,7 @@ export default function App() {
           </div>
         </Sec>
 
-        <Sec id="skills" kicker="Skills" title="What’s in my toolbox.">
+        <Sec id="skills" kicker="Skills" title="Skills and certifications.">
           <div className="win">
             <div className="bar"><i /><i /><i /><span>skills</span></div>
             <div className="body flush">
