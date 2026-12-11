@@ -34,5 +34,3 @@ export const contact={email:'bunadiane@gmail.com',phone:'+63 9089513663',links:[
  ['GitHub','github.com/yan4rl','https://github.com/yan4rl'],['Facebook','facebook.com/buna.diane','https://www.facebook.com/buna.diane']]}
 
 export const showCaptions=true
-// nothing gets sent rn
-export const sheetsUrl=''
