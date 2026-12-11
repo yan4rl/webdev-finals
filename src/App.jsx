@@ -34,7 +34,7 @@ function CopyEmail({ email }) {
     let ok = false
     try { await navigator.clipboard.writeText(email); ok = true }
     catch {
-      const t = document.createElement('textarea') // old browser fallback
+      const t = document.createElement('textarea')
       t.value = email; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0'
       document.body.appendChild(t); t.select()
       try { ok = document.execCommand('copy') } catch { ok = false }
@@ -78,7 +78,7 @@ function validate(v) {
 function ContactForm() {
   const [vals, setVals] = useState(EMPTY)
   const [errs, setErrs] = useState({})
-  const [trap, setTrap] = useState('') // honeypot, only bots fill this
+  const [trap, setTrap] = useState('')
   const [sent, setSent] = useState(false)
   const ref = useRef(null)
   const change = k => e => {
