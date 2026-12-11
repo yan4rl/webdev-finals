@@ -75,19 +75,10 @@ function validate(v) {
   return e
 }
 
-async function sendToSheet(v) {
-  // urlencoded POST = no CORS preflight
-  const res = await fetch(D.sheetsUrl, { method: 'POST', body: new URLSearchParams({ name: v.name.trim(), email: v.email.trim(), message: v.message.trim() }) })
-  const data = await res.json()
-  if (!data.ok) throw new Error(data.error || 'failed')
-}
-
 function ContactForm() {
   const [vals, setVals] = useState(EMPTY)
   const [errs, setErrs] = useState({})
   const [trap, setTrap] = useState('') // honeypot, only bots fill this
-  const [busy, setBusy] = useState(false)
-  const [sendErr, setSendErr] = useState('')
   const [sent, setSent] = useState(false)
   const ref = useRef(null)
   const change = k => e => {
@@ -95,23 +86,15 @@ function ContactForm() {
     setSent(false)
     if (errs[k]) setErrs(x => ({ ...x, [k]: undefined }))
   }
-  const reset = () => { setVals(EMPTY); setErrs({}); setSendErr('') }
-  const submit = async e => {
+  const reset = () => { setVals(EMPTY); setErrs({}) }
+  const submit = e => {
     e.preventDefault()
-    if (busy) return
     setSent(false)
     const found = validate(vals)
     setErrs(found)
     const first = ['name', 'email', 'message'].find(k => found[k])
     if (first) { ref.current.elements[first].focus(); return }
     if (trap) { reset(); return }
-    setSendErr('')
-    if (D.sheetsUrl) {
-      setBusy(true)
-      try { await sendToSheet(vals) }
-      catch { setSendErr('Sorry, your message could not be sent. Please try again, or email me directly.'); setBusy(false); return }
-      setBusy(false)
-    }
     window.alert('Thanks for reaching out! I’ve received your message and will get back to you soon.')
     reset()
     setSent(true)
@@ -131,10 +114,8 @@ function ContactForm() {
       {field('email', 'Email address', <input type="email" autoComplete="email" {...a('email', 150)} />)}
       {field('message', 'Message', <textarea rows="5" {...a('message', 2000)} />, <p className={'count' + (vals.message.length > 1900 ? ' warn' : '')} aria-hidden="true">{vals.message.length} / 2000</p>)}
       <div className="trap" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabIndex={-1} autoComplete="off" value={trap} onChange={e => setTrap(e.target.value)} /></label></div>
-      {sendErr && <p className="err" role="alert">{sendErr}</p>}
-      {sent && <p className="sent" role="status">{D.sheetsUrl ? 'Your message was sent. Thank you for reaching out!' : 'The form worked, but your message was not sent anywhere.'}</p>}
-      <div className="btns"><button className="btn" type="submit" disabled={busy}>{busy ? 'Sending…' : 'Submit'}</button></div>
-      {D.sheetsUrl && <p className="hint">Your message is saved to my Google Sheet. You can also email me using the details beside this form.</p>}
+      {sent && <p className="sent" role="status">The form worked, but your message was not sent anywhere.</p>}
+      <div className="btns"><button className="btn" type="submit">Submit</button></div>
     </form>
   )
 }
@@ -153,7 +134,7 @@ export default function App() {
             <div className="btns"><a className="btn" href="#projects">See my projects</a><a className="btn ghost" href="#contact">Get in touch</a></div>
           </div>
           <figure className="win"><div className="bar"><i /><i /><i /><span>diane.jpg</span></div>
-            <img src={D.portrait}" /></figure>
+            <img src={D.portrait} alt="Diane Edge Buna smiling with her chin resting on her hand" /></figure>
         </div></section>
 
         <Sec id="about" kicker="About Me" title="Who’s that girl?">
@@ -179,6 +160,7 @@ export default function App() {
           </div>
           <div className="sub">
             <h3 className="subt">Hobbies and Interests</h3>
+            <p className="muted">Things that make my brain sparkle.</p>
             <div className="igrid">{D.interests.map(([n, t], i) => (
               <article className="ic" key={n}><span className="num">{String(i + 1).padStart(2, '0')}</span><h4>{n}</h4><Chips sm list={t} /></article>))}</div>
           </div>
