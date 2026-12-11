@@ -152,8 +152,8 @@ export default function App() {
             <p className="lede">My full name is Diane Edge Buna, and I’m a junior Information Technology student at the Polytechnic University of the Philippines. I’m interested in technology, web development, and creative digital projects.</p>
             <div className="btns"><a className="btn" href="#projects">See my projects</a><a className="btn ghost" href="#contact">Get in touch</a></div>
           </div>
-          <figure className="win"><div className="bar"><i /><i /><i /><span>open tabs, open mind.</span></div>
-            <img src={D.portrait} alt="Diane Edge Buna smiling with her chin resting on her hand" /></figure>
+          <figure className="win"><div className="bar"><i /><i /><i /><span>diane.jpg</span></div>
+            <img src={D.portrait}" /></figure>
         </div></section>
 
         <Sec id="about" kicker="About Me" title="Who’s that girl?">
