@@ -590,12 +590,6 @@ h4 {
   }
 }
 
-.hint {
-  margin-top: 10px;
-  font-size: 13px;
-  color: #c9b3c1;
-}
-
 .two {
   align-items: start;
 }
@@ -832,11 +826,6 @@ button.btn {
   margin-top: 2px;
 }
 
-.cform .hint {
-  margin-top: 0;
-  max-width: 56ch;
-}
-
 .cinfo h3 {
   margin: 0;
 }
@@ -860,11 +849,6 @@ button.btn {
   width: 1px;
   height: 1px;
   overflow: hidden;
-}
-
-.cform .btn:disabled {
-  opacity: 0.6;
-  cursor: wait;
 }
 
 .sr {
